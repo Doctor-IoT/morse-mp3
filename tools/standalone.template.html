@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morse MP3 - text to Morse code audio</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:1.5em;line-height:1.5}h1{font-size:1.5em}
+/*CSS*/</style></head><body>
+<h1>Morse MP3</h1>
+<div class="morse-mp3" data-lang="auto" data-max="5000" data-maxmin="20">
+<div class="morse-mp3__langbar">
+<label for="morse-lang"><span data-i18n="lang_label">Language</span>:</label>
+<select id="morse-lang" class="morse-mp3__lang"><option value="en">English</option><option value="it">Italiano</option></select>
+</div>
+<form class="morse-mp3__form" novalidate>
+<label for="morse-text" data-i18n="text_label">Text to convert</label>
+<textarea id="morse-text" class="morse-mp3__text" rows="6" maxlength="5000" placeholder="Paste your text here…" required></textarea>
+<div class="morse-mp3__counter"><span class="morse-mp3__count">0</span> / 5000</div>
+<label for="morse-wpm"><span data-i18n="speed">Speed</span>: <strong><span class="morse-mp3__wpm-out">20</span> WPM</strong></label>
+<input id="morse-wpm" class="morse-mp3__wpm" type="range" min="5" max="40" step="1" value="20">
+<label for="morse-pitch"><span data-i18n="pitch">Pitch (tone frequency)</span>: <strong><span class="morse-mp3__pitch-out">800</span> Hz</strong></label>
+<input id="morse-pitch" class="morse-mp3__pitch" type="range" min="500" max="1200" step="10" value="800">
+<label for="morse-mode" data-i18n="chars">Characters to use</label>
+<select id="morse-mode" class="morse-mp3__mode">
+<option value="all" data-i18n="opt_all">All characters found in the text</option>
+<option value="alnum" data-i18n="opt_alnum">Letters and numbers only</option>
+<option value="punct" data-i18n="opt_punct">Letters, numbers and punctuation</option></select>
+<button type="submit" class="morse-mp3__btn" data-i18n="convert">Convert to MP3</button>
+</form>
+<p class="morse-mp3__status" role="status" aria-live="polite"></p>
+<div class="morse-mp3__result" hidden>
+<audio class="morse-mp3__audio" controls></audio>
+<p><a class="morse-mp3__download" href="#" download="morse.mp3" data-i18n="download">Download MP3</a></p>
+<details><summary data-i18n="show_code">Show the Morse code</summary><pre class="morse-mp3__code"></pre></details>
+</div></div>
+<!-- Bundled: lamejs (LGPL-3.0), https://github.com/zhuker/lamejs -->
+<script>/*LAME*/</script>
+<script>/*JS*/</script>
+</body></html>
