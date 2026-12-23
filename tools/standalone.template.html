@@ -5,7 +5,7 @@
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:1.5em;line-height:1.5}h1{font-size:1.5em}
 /*CSS*/</style></head><body>
 <h1>Morse MP3</h1>
-<div class="morse-mp3" data-lang="auto" data-max="5000" data-maxmin="20">
+<div class="morse-mp3" data-lang="auto" data-max="5000" data-maxmin="20" data-noise="none" data-filter="wide">
 <div class="morse-mp3__langbar">
 <label for="morse-lang"><span data-i18n="lang_label">Language</span>:</label>
 <select id="morse-lang" class="morse-mp3__lang"><option value="en">English</option><option value="it">Italiano</option></select>
@@ -23,6 +23,19 @@
 <option value="all" data-i18n="opt_all">All characters found in the text</option>
 <option value="alnum" data-i18n="opt_alnum">Letters and numbers only</option>
 <option value="punct" data-i18n="opt_punct">Letters, numbers and punctuation</option></select>
+<label for="morse-noise" data-i18n="noise">HF band noise</label>
+<select id="morse-noise" class="morse-mp3__noise">
+<option value="none" data-i18n="noise_none">None (clean signal)</option>
+<option value="white" data-i18n="noise_white">Receiver hiss</option>
+<option value="static" data-i18n="noise_static">Hiss with QRN crackle (80 m at night)</option></select>
+<label for="morse-filter" data-i18n="filter">Receiver filter</label>
+<select id="morse-filter" class="morse-mp3__filter">
+<option value="wide" data-i18n="filter_wide">Wide (SSB, 300–2700 Hz)</option>
+<option value="narrow" data-i18n="filter_narrow">Narrow (CW, about 500 Hz)</option>
+<option value="none" data-i18n="filter_none">None (full band)</option></select>
+<label for="morse-snr"><span data-i18n="snr">Signal-to-noise ratio</span>: <strong><span class="morse-mp3__snr-out">5</span> dB</strong></label>
+<input id="morse-snr" class="morse-mp3__snr" type="range" min="-10" max="20" step="1" value="5">
+<label class="morse-mp3__check"><input type="checkbox" class="morse-mp3__qsb"> <span data-i18n="qsb">Simulate QSB (slow fading)</span></label>
 <button type="submit" class="morse-mp3__btn" data-i18n="convert">Convert to MP3</button>
 </form>
 <p class="morse-mp3__status" role="status" aria-live="polite"></p>

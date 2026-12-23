@@ -19,8 +19,14 @@ The interface is available in **English and Italian**.
   - all characters found in the text (letters, numbers, punctuation, accented letters with their own code such as È, É, Ä, Ö, Ü, Ñ);
   - letters and numbers only (accents are stripped: è → E);
   - letters, numbers and punctuation.
+- **HF band noise** for copy practice (optional):
+  - *receiver hiss*: Gaussian noise through a receiver passband (about 300–2700 Hz);
+  - *hiss with QRN crackle*: the same, plus slow AGC-like level changes and random atmospheric crackles, typical of the 80 m band at night;
+  - **receiver filter**: *wide* (SSB, 300–2700 Hz), *narrow* (CW, about 500 Hz wide, centred on the chosen pitch, so noise and crackles turn into the typical "ringing" around the tone) or *none* (full band);
+  - adjustable **signal-to-noise ratio** from +20 to −10 dB (signal RMS vs noise RMS, measured in the bandwidth of the chosen filter);
+  - optional **QSB**: slow fading of the signal.
 - Built-in player, MP3 download, and view of the generated Morse code.
-- MP3 output: 16 kHz, mono, 32 kbps (about 4 KB per second of audio).
+- MP3 output: 16 kHz, mono, 32 kbps for the clean signal (about 4 KB per second of audio); 64 kbps when noise is on, because noise does not compress well.
 - Long texts are generated in chunks with a progress indicator; a configurable duration limit (default 20 minutes) avoids freezing the browser.
 
 ## WordPress plugin
@@ -41,8 +47,11 @@ Note: uploading plugins requires a self-hosted WordPress or a WordPress.com Busi
 | `max_minutes` | `20`    | Maximum duration of the generated audio                              |
 | `wpm`         | `20`    | Initial speed (5–40)                                                 |
 | `pitch`       | `800`   | Initial pitch in Hz (500–1200)                                       |
+| `noise`       | `none`  | Initial noise type: `none`, `white` (receiver hiss) or `static` (hiss with QRN crackle) |
+| `filter`      | `wide`  | Receiver filter applied to the noise: `wide` (SSB, 300–2700 Hz), `narrow` (CW, about 500 Hz) or `none` |
+| `snr`         | `5`     | Initial signal-to-noise ratio in dB (−10 to 20)                      |
 
-Example: `[morse_mp3 lang="en" wpm="15" pitch="700" max_minutes="30"]`
+Example: `[morse_mp3 lang="en" wpm="15" pitch="700" max_minutes="30" noise="static" filter="narrow" snr="3"]`
 
 ## Standalone page
 
@@ -51,7 +60,7 @@ Upload `standalone/morse.html` to any web server (or open it locally) and link t
 ## Development
 
 ```bash
-node tests/test.js              # unit tests (Morse table, filters, timing, MP3 encoding)
+node tests/test.js              # unit tests (Morse table, filters, timing, noise level, MP3 encoding)
 python3 tools/build_standalone.py   # regenerates standalone/morse.html from the plugin assets
 ```
 
